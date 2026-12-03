@@ -1,0 +1,162 @@
+html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Zettel-Übersicht</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f2f5; margin: 0; padding: 20px; }
+        .wrapper { max-width: 800px; margin: 0 auto; background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        h1 { margin: 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #f9f9f9; }
+        .status-true { color: green; font-weight: bold; }
+        .status-false { color: red; font-weight: bold; }
+        .btn { width: 100%; padding: 10px; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 10px; text-align: center; text-decoration: none; display: inline-block; }
+        .reset-btn { background-color: #dc3545; }
+        .reset-btn:hover { background-color: #c82333; }
+        .back-btn { background-color: #6c757d; }
+        .back-btn:hover { background-color: #5a6268; }
+        select { padding: 5px; border-radius: 4px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="top-bar">
+            <h1 id="main-title">Alle Zettel</h1>
+            <select id="language-select" onchange="changeLanguage()">
+                <option value="de">🇩🇪 Deutsch</option>
+                <option value="en">🇬🇧 English</option>
+            </select>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th id="content-header">Inhalt</th>
+                    <th id="status-header">Status</th>
+                </tr>
+            </thead>
+            <tbody id="notes-table-body">
+                <tr>
+                    <td colspan="2" id="loading-text">Lade Zettel...</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button type="button" class="btn reset-btn" id="reset-btn" onclick="resetAllNotes()">Alle Zettel auf Offen setzen</button>
+        <a href="index.html" class="btn back-btn" id="back-btn">Zurück zum Raten</a>
+    </div>
+
+<script>
+    const SUPABASE_URL = "https://qgawqxjhaziwersjqdiu.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_7IHBdY2xuPuZdZesblJUVQ_5WYcXEIT";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let currentLang = 'de';
+
+    const translations = {
+        de: {
+            title: "Alle Zettel",
+            contentHeader: "Inhalt",
+            statusHeader: "Status",
+            loading: "Lade Zettel...",
+            resetBtn: "Alle Zettel auf Offen setzen",
+            backBtn: "Zurück zum Raten",
+            statusGuessed: "Erraten",
+            statusOpen: "Offen",
+            resetConfirm: "Alle Zettel auf Offen setzen?",
+            resetSuccess: "Alle Zettel stehen jetzt auf Offen.",
+            resetError: "Fehler beim Zurücksetzen."
+        },
+        en: {
+            title: "All Notes",
+            contentHeader: "Content",
+            statusHeader: "Status",
+            loading: "Loading notes...",
+            resetBtn: "Set All Notes to Open",
+            backBtn: "Back to Guessing",
+            statusGuessed: "Guessed",
+            statusOpen: "Open",
+            resetConfirm: "Set all notes to Open?",
+            resetSuccess: "All notes are now set to Open.",
+            resetError: "Error resetting notes."
+        }
+    };
+
+    function changeLanguage() {
+        currentLang = document.getElementById('language-select').value;
+        const t = translations[currentLang];
+
+        document.getElementById('main-title').innerText = t.title;
+        document.getElementById('content-header').innerText = t.contentHeader;
+        document.getElementById('status-header').innerText = t.statusHeader;
+        document.getElementById('reset-btn').innerText = t.resetBtn;
+        document.getElementById('back-btn').innerText = t.backBtn;
+
+        const loadingText = document.getElementById('loading-text');
+        if (loadingText) loadingText.innerText = t.loading;
+
+        loadNotes();
+    }
+
+    async function loadNotes() {
+        const { data: notes, error } = await supabaseClient
+            .from('notes')
+            .select('id, content, is_guessed')
+            .order('id', { ascending: true });
+
+        const tbody = document.getElementById('notes-table-body');
+        tbody.innerHTML = '';
+
+        if (error) {
+            tbody.innerHTML = `<tr><td colspan="2">Fehler: ${error.message}</td></tr>`;
+            return;
+        }
+
+        if (!notes || notes.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="2">Keine Zettel gefunden.</td></tr>`;
+            return;
+        }
+
+        const t = translations[currentLang];
+
+        notes.forEach(note => {
+            const row = document.createElement('tr');
+            const statusText = note.is_guessed ? t.statusGuessed : t.statusOpen;
+            const statusClass = note.is_guessed ? 'status-true' : 'status-false';
+
+            row.innerHTML = `
+                <td>${note.content}</td>
+                <td class="${statusClass}">${statusText}</td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    async function resetAllNotes() {
+        const t = translations[currentLang];
+        if (!confirm(t.resetConfirm)) return;
+
+        const { error } = await supabaseClient
+            .from('notes')
+            .update({ is_guessed: false })
+            .neq('id', -1);
+
+        if (error) {
+            alert(t.resetError);
+        } else {
+            alert(t.resetSuccess);
+            loadNotes();
+        }
+    }
+
+    loadNotes();
+</script>
+
+</body>
+</html>
