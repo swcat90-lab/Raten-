@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -6,78 +5,18 @@ html
     <title>Liebesbotschaften Raten</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background-color: #f0f2f5;
-            margin: 0;
-        }
-        .wrapper {
-            display: flex;
-            gap: 20px;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            justify-content: center;
-            padding: 20px;
-        }
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            max-width: 280px;
-            width: 100%;
-        }
-        .container, .stats-box, .add-box, .lang-box {
-            background-color: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        .container {
-            text-align: center;
-            max-width: 400px;
-            width: 100%;
-        }
-        .lang-box {
-            text-align: center;
-            margin-bottom: 20px;
-        }
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: #f0f2f5; margin: 0; }
+        .wrapper { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; justify-content: center; padding: 20px; }
+        .sidebar { display: flex; flex-direction: column; gap: 20px; max-width: 280px; width: 100%; }
+        .container, .stats-box, .add-box, .lang-box { background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); }
+        .container { text-align: center; max-width: 400px; width: 100%; }
+        .lang-box { text-align: center; margin-bottom: 20px; }
         h1, h2 { margin-top: 0; }
         h2 { font-size: 18px; border-bottom: 1px solid #e0e0e0; padding-bottom: 10px; }
-        .hint-box {
-            margin: 20px 0;
-            padding: 15px;
-            background-color: #f9f9f9;
-            border: 1px solid #e0e0e0;
-            border-radius: 4px;
-            white-space: pre-line;
-            text-align: left;
-        }
-        input[type="text"] {
-            width: calc(100% - 22px);
-            padding: 10px;
-            margin-bottom: 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-        .container input[type="text"] {
-            width: 80%;
-        }
-        button, .nav-btn {
-            padding: 10px 20px;
-            background-color: #ff4b4b;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-            margin: 5px;
-            text-decoration: none;
-            display: inline-block;
-        }
+        .hint-box { margin: 20px 0; padding: 15px; background-color: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 4px; white-space: pre-line; text-align: left; }
+        input[type="text"] { width: calc(100% - 22px); padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        .container input[type="text"] { width: 80%; }
+        button, .nav-btn { padding: 10px 20px; background-color: #ff4b4b; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin: 5px; text-decoration: none; display: inline-block; }
         button.secondary { background-color: #6c757d; }
         button.success { background-color: #28a745; width: 100%; margin: 5px 0 0 0; }
         button:hover { background-color: #d63636; }
@@ -85,21 +24,11 @@ html
         button.success:hover { background-color: #218838; }
         .nav-btn.info { background-color: #17a2b8; width: 80%; display: block; margin: 10px auto; }
         .nav-btn.info:hover { background-color: #138496; }
-        .stat-item {
-            display: flex;
-            justify-content: space-between;
-            margin: 10px 0;
-            font-size: 16px;
-        }
-        select {
-            padding: 5px;
-            border-radius: 4px;
-            border: 1px solid #ccc;
-        }
+        .stat-item { display: flex; justify-content: space-between; margin: 10px 0; font-size: 16px; }
+        select { padding: 5px; border-radius: 4px; border: 1px solid #ccc; }
     </style>
 </head>
 <body>
-
     <div class="wrapper">
         <div class="sidebar">
             <div class="lang-box">
@@ -107,10 +36,10 @@ html
                 <select id="language-select" onchange="changeLanguage()">
                     <option value="de">🇩🇪 Deutsch</option>
                     <option value="en">🇬🇧 English</option>
-                    <br><a href="admin.html" class="nav-btn info">Admin-Bereich</a>
                 </select>
+                <br>
+                <a href="admin.html" class="nav-btn info">Admin-Bereich</a>
             </div>
-
             <div class="stats-box">
                 <h2 id="status-title">Status</h2>
                 <div class="stat-item"><span id="total-text">Gesamt:</span> <strong id="total-count">-</strong></div>
@@ -143,281 +72,209 @@ html
         </div>
     </div>
 
-<script>
-    const SUPABASE_URL = "https://qgawqxjhaziwersjqdiu.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_7IHBdY2xuPuZdZesblJUVQ_5WYcXEIT";
+    <script>
+        const SUPABASE_URL = "https://qgawqxjhaziwersjqdiu.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_7IHBdY2xuPuZdZesblJUVQ_5WYcXEIT";
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        let currentLang = 'de';
 
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const translations = {
+            de: {
+                title: "Zettel-Raten", hintsTitle: "Hinweise:", submitBtn: "Tipp abgeben", skipBtn: "Überspringen", listLink: "Zur Zettel-Übersicht", statusTitle: "Status", total: "Gesamt:", guessed: "Erraten:", open: "Offen:", newNoteTitle: "Neuer Zettel", newNoteContentPlaceholder: "Gesuchtes Wort / Satz...", newNoteHintsPlaceholder: "Hinweise (mit Komma trennen)", saveBtn: "Speichern", loading: "Lade Zettel...", word: "Wort", words: "Wörter", char: "Buchstabe", chars: "Buchstaben", noHints: "(Keine Hinweise verfügbar)", hintsPrefix: "Hinweise: ", successAlert: "Neuer Zettel erfolgreich hinzugefügt!", saveError: "Fehler beim Speichern des Zettels. Prüfe die RLS-Policies und Spalten!", hintPrefix: "Zettel geladen!\n", noNotes: "Keine neuen Zettel zum Raten gefunden!", guessInputPlaceholder: "Dein Tipp hier...", guessCorrect: "Richtig! Gut gemacht.", guessWrong: "Leider falsch. Versuch's noch einmal!", noGuessAlert: "Bitte gib einen Tipp ab!", checkError: "Fehler beim Überprüfen. Bitte versuche es erneut."
+            },
+            en: {
+                title: "Note Guessing", hintsTitle: "Hints:", submitBtn: "Submit Guess", skipBtn: "Skip", listLink: "To Note Overview", statusTitle: "Status", total: "Total:", guessed: "Guessed:", open: "Open:", newNoteTitle: "New Note", newNoteContentPlaceholder: "Target word / sentence...", newNoteHintsPlaceholder: "Hints (comma separated)", saveBtn: "Save", loading: "Loading note...", word: "word", words: "words", char: "letter", chars: "letters", noHints: "(No hints available)", hintsPrefix: "Hints: ", successAlert: "New note added successfully!", saveError: "Error saving the note. Check RLS policies and columns!", hintPrefix: "Note loaded!\n", noNotes: "No new notes found to guess!", guessInputPlaceholder: "Your guess here...", guessCorrect: "Correct! Well done.", guessWrong: "Wrong. Try again!", noGuessAlert: "Please enter a guess!", checkError: "Error checking guess. Please try again."
+            }
+        };
 
-    let currentLang = 'de';
-
-    const translations = {
-        de: {
-            title: "Zettel-Raten",
-            hintsTitle: "Hinweise:",
-            submitBtn: "Tipp abgeben",
-            skipBtn: "Überspringen",
-            listLink: "Zur Zettel-Übersicht",
-            statusTitle: "Status",
-            total: "Gesamt:",
-            guessed: "Erraten:",
-            open: "Offen:",
-            newNoteTitle: "Neuer Zettel",
-            newNoteContentPlaceholder: "Gesuchtes Wort / Satz...",
-            newNoteHintsPlaceholder: "Hinweise (mit Komma trennen)",
-            saveBtn: "Speichern",
-            loading: "Lade Zettel...",
-            word: "Wort",
-            words: "Wörter",
-            char: "Buchstabe",
-            chars: "Buchstaben",
-            noHints: "(Keine Hinweise verfügbar)",
-            hintsPrefix: "Hinweise: ",
-            successAlert: "Neuer Zettel erfolgreich hinzugefügt!",
-            saveError: "Fehler beim Speichern des Zettels. Prüfe die RLS-Policies und Spalten!",
-            hintPrefix: "Zettel geladen!\n",
-            noNotes: "Keine neuen Zettel zum Raten gefunden!",
-            guessInputPlaceholder: "Dein Tipp hier...",
-            guessCorrect: "Richtig! Gut gemacht.",
-            guessWrong: "Leider falsch. Versuch's noch einmal!",
-            noGuessAlert: "Bitte gib einen Tipp ab!",
-            checkError: "Fehler beim Überprüfen. Bitte versuche es erneut."
-        },
-        en: {
-            title: "Note Guessing",
-            hintsTitle: "Hints:",
-            submitBtn: "Submit Guess",
-            skipBtn: "Skip",
-            listLink: "To Note Overview",
-            statusTitle: "Status",
-            total: "Total:",
-            guessed: "Guessed:",
-            open: "Open:",
-            newNoteTitle: "New Note",
-            newNoteContentPlaceholder: "Target word / sentence...",
-            newNoteHintsPlaceholder: "Hints (comma separated)",
-            saveBtn: "Save",
-            loading: "Loading note...",
-            word: "word",
-            words: "words",
-            char: "letter",
-            chars: "letters",
-            noHints: "(No hints available)",
-            hintsPrefix: "Hints: ",
-            successAlert: "New note added successfully!",
-            saveError: "Error saving the note. Check RLS policies and columns!",
-            hintPrefix: "Note loaded!\n",
-            noNotes: "No new notes found to guess!",
-            guessInputPlaceholder: "Your guess here...",
-            guessCorrect: "Correct! Well done.",
-            guessWrong: "Wrong. Try again!",
-            noGuessAlert: "Please enter a guess!",
-            checkError: "Error checking guess. Please try again."
-        }
-    };
-
-    function formatWordStructure(content, t) {
-        const words = content.trim().split(/\s+/).filter(Boolean);
-        const wordLabel = words.length === 1 ? t.word : t.words;
-        const breakdown = words.map(w => {
-            const len = w.length;
-            const charLabel = len === 1 ? t.char : t.chars;
-            return `${len} ${charLabel}`;
-        }).join(" + ");
-
-        return `${words.length} ${wordLabel} (${breakdown})`;
-    }
-
-    function changeLanguage() {
-        currentLang = document.getElementById('language-select').value;
-        const t = translations[currentLang];
-
-        document.getElementById('main-title').innerText = t.title;
-        document.getElementById('hints-title').innerHTML = `<strong>${t.hintsTitle}</strong>`;
-        document.getElementById('submit-btn').innerText = t.submitBtn;
-        document.getElementById('skip-btn').innerText = t.skipBtn;
-        document.getElementById('list-link').innerText = t.listLink;
-        document.getElementById('status-title').innerText = t.statusTitle;
-        document.getElementById('total-text').innerText = t.total;
-        document.getElementById('guessed-text').innerText = t.guessed;
-        document.getElementById('open-text').innerText = t.open;
-        document.getElementById('new-note-title').innerText = t.newNoteTitle;
-        document.getElementById('new-note-content').placeholder = t.newNoteContentPlaceholder;
-        document.getElementById('new-note-hints').placeholder = t.newNoteHintsPlaceholder;
-        document.getElementById('save-btn').innerText = t.saveBtn;
-        document.getElementById('guess-input').placeholder = t.guessInputPlaceholder;
-
-        if (window.currentNoteId) {
-            updateHintTextOnLanguageChange();
-        } else {
-            document.getElementById('hint-text').innerText = t.loading;
-        }
-    }
-
-    async function updateHintTextOnLanguageChange() {
-        const { data: note, error } = await supabaseClient
-            .from('notes')
-            .select('id, content')
-            .eq('id', window.currentNoteId)
-            .single();
-
-        if (!error && note) {
-            applyNoteToUI(note);
-        }
-    }
-
-    async function updateStats() {
-        const { data: allNotes, error } = await supabaseClient
-            .from('notes')
-            .select('is_guessed');
-
-        if (!error && allNotes) {
-            const total = allNotes.length;
-            const guessed = allNotes.filter(n => n.is_guessed).length;
-            const open = total - guessed;
-
-            document.getElementById('total-count').innerText = total;
-            document.getElementById('guessed-count').innerText = guessed;
-            document.getElementById('open-count').innerText = open;
-        }
-    }
-
-    function applyNoteToUI(note) {
-        const t = translations[currentLang];
-        const structureText = formatWordStructure(note.content, t);
-
-        let hintText = `${t.hintPrefix}${structureText}`;
-
-        supabaseClient
-            .from('hints')
-            .select('hint_text')
-            .eq('note_id', note.id)
-            .then(({ data: hints, error }) => {
-                if (error || !hints || hints.length === 0) {
-                    hintText += `\n${t.noHints}`;
-                } else {
-                    const hintList = hints.map(h => h.hint_text).join(", ");
-                    hintText += `\n${t.hintsPrefix}${hintList}`;
-                }
-                document.getElementById('hint-text').innerText = hintText;
-            });
-    }
-
-    async function fetchRandomNote() {
-        await updateStats();
-
-        const { data: notes, error: notesError } = await supabaseClient
-            .from('notes')
-            .select('id, content')
-            .eq('is_guessed', false);
-
-        if (notesError || !notes || notes.length === 0) {
-            document.getElementById('hint-text').innerText = translations[currentLang].noNotes;
-            document.getElementById('guess-input').style.display = 'none';
-            return;
+        function formatWordStructure(content, t) {
+            const words = content.trim().split(/\s+/).filter(Boolean);
+            const wordLabel = words.length === 1 ? t.word : t.words;
+            const breakdown = words.map(w => {
+                const len = w.length;
+                const charLabel = len === 1 ? t.char : t.chars;
+                return `${len} ${charLabel}`;
+            }).join(" + ");
+            return `${words.length} ${wordLabel} (${breakdown})`;
         }
 
-        const randomNote = notes[Math.floor(Math.random() * notes.length)];
-        window.currentNoteId = randomNote.id;
-        document.getElementById('guess-input').style.display = 'inline-block';
-
-        applyNoteToUI(randomNote);
-    }
-
-    async function checkGuess() {
-        const guessInput = document.getElementById('guess-input');
-        const userGuess = guessInput.value.trim();
-        const t = translations[currentLang];
-
-        if (!userGuess) {
-            alert(t.noGuessAlert);
-            return;
-        }
-
-        const { data: note, error } = await supabaseClient
-            .from('notes')
-            .select('content')
-            .eq('id', window.currentNoteId)
-            .single();
-
-        if (error || !note) {
-            alert(t.checkError);
-            return;
-        }
-
-        if (userGuess.toLowerCase() === note.content.toLowerCase()) {
-            alert(t.guessCorrect);
-
-            await supabaseClient
-                .from('notes')
-                .update({ is_guessed: true })
-                .eq('id', window.currentNoteId);
-
-            guessInput.value = "";
-            fetchRandomNote();
-        } else {
-            alert(t.guessWrong);
-        }
-    }
-
-    async function addNewNote() {
-        const contentInput = document.getElementById('new-note-content');
-        const hintsInput = document.getElementById('new-note-hints');
-        const t = translations[currentLang];
-
-        const content = contentInput.value.trim();
-        const hintsRaw = hintsInput.value.trim();
-
-        if (!content) {
-            alert("Bitte gib ein gesuchtes Wort oder einen Satz ein!");
-            return;
-        }
-
-        const { data: newNote, error: noteError } = await supabaseClient
-            .from('notes')
-            .insert([{ content: content, is_guessed: false }])
-            .select()
-            .single();
-
-        if (noteError || !newNote) {
-            alert(t.saveError);
-            return;
-        }
-
-        if (hintsRaw) {
-            const hintsArray = hintsRaw.split(',')
-                .map(h => h.trim())
-                .filter(h => h.length > 0)
-                .map(h => ({ note_id: newNote.id, hint_text: h }));
-
-            if (hintsArray.length > 0) {
-                const { error: hintError } = await supabaseClient
-                    .from('hints')
-                    .insert(hintsArray);
-
-                if (hintError) {
-                    alert("Zettel gespeichert, aber Fehler bei den Hinweisen.");
-                }
+        function changeLanguage() {
+            currentLang = document.getElementById('language-select').value;
+            const t = translations[currentLang];
+            document.getElementById('main-title').innerText = t.title;
+            document.getElementById('hints-title').innerHTML = `<strong>${t.hintsTitle}</strong>`;
+            document.getElementById('submit-btn').innerText = t.submitBtn;
+            document.getElementById('skip-btn').innerText = t.skipBtn;
+            document.getElementById('list-link').innerText = t.listLink;
+            document.getElementById('status-title').innerText = t.statusTitle;
+            document.getElementById('total-text').innerText = t.total;
+            document.getElementById('guessed-text').innerText = t.guessed;
+            document.getElementById('open-text').innerText = t.open;
+            document.getElementById('new-note-title').innerText = t.newNoteTitle;
+            document.getElementById('new-note-content').placeholder = t.newNoteContentPlaceholder;
+            document.getElementById('new-note-hints').placeholder = t.newNoteHintsPlaceholder;
+            document.getElementById('save-btn').innerText = t.saveBtn;
+            document.getElementById('guess-input').placeholder = t.guessInputPlaceholder;
+            
+            if (window.currentNoteId) {
+                updateHintTextOnLanguageChange();
+            } else {
+                document.getElementById('hint-text').innerText = t.loading;
             }
         }
 
-        contentInput.value = "";
-        hintsInput.value = "";
-        alert(t.successAlert);
+        async function updateHintTextOnLanguageChange() {
+            const { data: note, error } = await supabaseClient
+                .from('notes')
+                .select('id, content')
+                .eq('id', window.currentNoteId)
+                .single();
+            if (!error && note) {
+                applyNoteToUI(note);
+            }
+        }
 
-        updateStats();
-        if (document.getElementById('guess-input').style.display === 'none') {
+        async function updateStats() {
+            const { data: allNotes, error } = await supabaseClient
+                .from('notes')
+                .select('is_guessed');
+            if (!error && allNotes) {
+                const total = allNotes.length;
+                const guessed = allNotes.filter(n => n.is_guessed).length;
+                const open = total - guessed;
+                document.getElementById('total-count').innerText = total;
+                document.getElementById('guessed-count').innerText = guessed;
+                document.getElementById('open-count').innerText = open;
+            }
+        }
+
+        function applyNoteToUI(note) {
+            const t = translations[currentLang];
+            const structureText = formatWordStructure(note.content, t);
+            let hintText = `${t.hintPrefix}${structureText}`;
+
+            supabaseClient
+                .from('hints')
+                .select('hint_text')
+                .eq('note_id', note.id)
+                .then(({ data: hints, error }) => {
+                    if (error || !hints || hints.length === 0) {
+                        hintText += `\n${t.noHints}`;
+                    } else {
+                        const hintList = hints.map(h => h.hint_text).join(", ");
+                        hintText += `\n${t.hintsPrefix}${hintList}`;
+                    }
+                    document.getElementById('hint-text').innerText = hintText;
+                });
+        }
+
+        async function fetchRandomNote() {
+            await updateStats();
+            const { data: notes, error: notesError } = await supabaseClient
+                .from('notes')
+                .select('id, content')
+                .eq('is_guessed', false);
+
+            if (notesError || !notes || notes.length === 0) {
+                document.getElementById('hint-text').innerText = translations[currentLang].noNotes;
+                document.getElementById('guess-input').style.display = 'none';
+                return;
+            }
+
+            const randomNote = notes[Math.floor(Math.random() * notes.length)];
+            window.currentNoteId = randomNote.id;
+            document.getElementById('guess-input').style.display = 'inline-block';
+            applyNoteToUI(randomNote);
+        }
+
+        async function checkGuess() {
+            const guessInput = document.getElementById('guess-input');
+            const userGuess = guessInput.value.trim();
+            const t = translations[currentLang];
+
+            if (!userGuess) {
+                alert(t.noGuessAlert);
+                return;
+            }
+
+            const { data: note, error } = await supabaseClient
+                .from('notes')
+                .select('content')
+                .eq('id', window.currentNoteId)
+                .single();
+
+            if (error || !note) {
+                alert(t.checkError);
+                return;
+            }
+
+            if (userGuess.toLowerCase() === note.content.toLowerCase()) {
+                alert(t.guessCorrect);
+                await supabaseClient
+                    .from('notes')
+                    .update({ is_guessed: true })
+                    .eq('id', window.currentNoteId);
+                guessInput.value = "";
+                fetchRandomNote();
+            } else {
+                alert(t.guessWrong);
+            }
+        }
+
+        async function addNewNote() {
+            const contentInput = document.getElementById('new-note-content');
+            const hintsInput = document.getElementById('new-note-hints');
+            const t = translations[currentLang];
+            const content = contentInput.value.trim();
+            const hintsRaw = hintsInput.value.trim();
+
+            if (!content) {
+                alert("Bitte gib ein gesuchtes Wort oder einen Satz ein!");
+                return;
+            }
+
+            const { data: newNote, error: noteError } = await supabaseClient
+                .from('notes')
+                .insert([{ content: content, is_guessed: false }])
+                .select()
+                .single();
+
+            if (noteError || !newNote) {
+                alert(t.saveError);
+                return;
+            }
+
+            if (hintsRaw) {
+                const hintsArray = hintsRaw.split(',')
+                    .map(h => h.trim())
+                    .filter(h => h.length > 0)
+                    .map(h => ({ note_id: newNote.id, hint_text: h }));
+
+                if (hintsArray.length > 0) {
+                    const { error: hintError } = await supabaseClient
+                        .from('hints')
+                        .insert(hintsArray);
+                    if (hintError) {
+                        alert("Zettel gespeichert, aber Fehler bei den Hinweisen.");
+                    }
+                }
+            }
+
+            contentInput.value = "";
+            hintsInput.value = "";
+            alert(t.successAlert);
+            updateStats();
+            if (document.getElementById('guess-input').style.display === 'none') {
+                fetchRandomNote();
+            }
+        }
+
+        function skipNote() {
+            document.getElementById('guess-input').value = "";
             fetchRandomNote();
         }
-    }
 
-    function skipNote() {
-        document.getElementById('guess-input').value = "";
         fetchRandomNote();
-    }
-
-    fetchRandomNote();
-</script>
-
+    </script>
 </body>
 </html>
