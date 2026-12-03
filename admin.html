@@ -1,0 +1,47 @@
+html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin-Bereich</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h2>Passwort erforderlich</h2>
+        <input type="password" id="password" placeholder="Passwort eingeben">
+        <button onclick="checkPassword()">Anmelden</button>
+        <p id="error" style="color: red;"></p>
+    </div>
+
+    <div id="content" class="hidden">
+        <h2>Willkommen im Admin-Bereich</h2>
+        <ul>
+            <li><a href="URL_ZU_DEINER_DATENBANK" target="_blank">Zur Database</a></li>
+            <li><a href="https://github.com/swcat90-lab/Raten-" target="_blank">Zum GitHub Repository</a></li>
+        </ul>
+        <button onclick="logout()">Abmelden</button>
+    </div>
+
+    <script>
+        function checkPassword() {
+            var password = document.getElementById("password").value;
+            if (password === "0909") {
+                document.getElementById("login-screen").style.display = "none";
+                document.getElementById("content").classList.remove("hidden");
+            } else {
+                document.getElementById("error").innerText = "Falsches Passwort!";
+            }
+        }
+
+        function logout() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
